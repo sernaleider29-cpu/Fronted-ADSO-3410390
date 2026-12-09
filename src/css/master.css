@@ -34,9 +34,10 @@ body {
 
     &.mainmenu.layout {
         background: linear-gradient(45deg, grey, black);
-        
+
         main {
             width: 380px;
+
             header {
                 h1 {
                     margin: 0;
@@ -57,7 +58,7 @@ body {
                 a:is(:link, :visited) {
                     span {
                         background-color: rgb(110, 4, 13);
-                        
+
                     }
 
                     aside {
@@ -68,6 +69,56 @@ body {
 
                     &:is(:hover) {
                         background-color: darkblue;
+                    }
+                }
+            }
+        }
+    }
+
+    main {
+        background: linear-gradient(to bottom, #0009, #0000);
+        border-radius: 0.4rem;
+        min-width: 380px;
+        padding: 1rem;
+    }
+
+    &.mainmenu.javascript {
+        background: linear-gradient(45deg, #f7df1e, black);
+
+        main {
+            width: 380px;
+
+            header {
+                h1 {
+                    margin: 0;
+                }
+
+                h3 {
+                    font-weight: 200;
+                }
+
+                img {
+                    background-color: #0003;
+                }
+            }
+
+            menu {
+                gap: 0.4rem;
+
+                a:is(:link, :visited) {
+                    span {
+                        background-color: rgb(121, 6, 6);
+
+                    }
+
+                    aside {
+                        h3 {
+                            font-size: 1rem;
+                        }
+                    }
+
+                    &:is(:hover) {
+                        background-color: black, grey;
                     }
                 }
             }

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01-Events</title>
+    <link rel="stylesheet" href="/src/css/master.css">
+
+    <style>
+        body.mainmenu.javascript {
+            main {
+                section {
+                    background: radial-gradient(circle at top, #1f2647 0%, #101426 60%, #090b14 100%);
+                    border-radius: 16px;
+                    height: 680px;
+                    display: flex;
+                    justify-content: flex-start;
+                    align-items: center;
+                    flex-direction: column;
+                    outline: 2px solid #d4af37;
+                    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(212, 175, 55, 0.08);
+                    width: 360px;
+                    padding-top: 0.5rem;
+                    box-sizing: border-box;
+
+                    div.card {
+                        border: none;
+                        cursor: pointer;
+                        height: 108px;
+                        position: relative;
+                        transform-style: preserve-3d;
+                        transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+                        width: 98px;
+                    }
+
+                    div.card div {
+                        backface-visibility: hidden;
+                        -webkit-backface-visibility: hidden;
+                        position: absolute;
+                        height: 100%;
+                        width: 100%;
+                        border-radius: 12px;
+                        overflow: hidden;
+                        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+                    }
+
+                    div.card-front {
+                        background-position: center;
+                        background-repeat: no-repeat;
+                        background-size: cover;
+                        transform: rotateY(180deg);
+                    }
+
+                    div.card-back {
+                        background-position: center;
+                        background-repeat: no-repeat;
+                        background-size: cover;
+                        transform: rotateY(0deg);
+                    }
+
+                    div.card.is-flipped,
+                    div.card.is-matched {
+                        transform: rotateY(180deg);
+                    }
+
+                    div.card.is-matched div.card-front {
+                        box-shadow: 0 0 12px rgba(252, 227, 138, 0.65);
+                    }
+
+                    img.logo {
+                        object-fit: contain;
+                        margin-top: 0.25rem;
+                        width: 250px;
+                        height: 118px;
+                        border: none;
+                        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+                    }
+
+                    div.grid {
+                        display: grid;
+                        grid-template-columns: repeat(3, 98px);
+                        gap: 0.85rem;
+                        margin-top: 0.5rem;
+                        width: 312px;
+                        perspective: 1000px;
+
+                        div.card {
+                            background: none;
+                            width: 98px;
+                            height: 108px;
+                        }
+                    }
+
+                    button {
+                        background: linear-gradient(180deg, #9b2424 0%, #531010 100%);
+                        border: 2px solid #d4af37;
+                        border-radius: 28px;
+                        color: #fff3c4;
+                        font-family: Georgia, "Times New Roman", serif;
+                        font-size: 1rem;
+                        font-weight: bold;
+                        letter-spacing: 0.5px;
+                        height: 50px;
+                        width: 196px;
+                        margin-top: 1.05rem;
+                        box-shadow: 0 5px 0 #2e0707, 0 8px 16px rgba(0, 0, 0, 0.5);
+                        transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+
+                        &:hover {
+                            cursor: pointer;
+                            opacity: 1;
+                            transform: translateY(-1px) scale(1.04);
+                            filter: brightness(1.08);
+                        }
+
+                        &:active {
+                            transform: translateY(3px) scale(0.99);
+                            box-shadow: 0 2px 0 #2e0707;
+                        }
+                    }
+                }
+            }
+        }
+    </style>
+</head>
+
+<body class="mainmenu javascript">
+
+    <nav class="back">
+        <a href="index.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#ffffff" viewBox="0 0 256 256">
+                <path
+                    d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z">
+                </path>
+            </svg>
+        </a>
+    </nav>
+
+    <main>
+        <header>
+            <h1>02-Challenge</h1>
+            <h3>Memory Games.</h3>
+        </header>
+
+        <section>
+
+            <img class="logo" id="gameLogo" alt="Memory Game">
+
+            <div class="grid">
+
+                <div class="card">
+                    <div class="card-front"></div>
+                    <div class="card-back"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-front"></div>
+                    <div class="card-back"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-front"></div>
+                    <div class="card-back"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-front"></div>
+                    <div class="card-back"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-front"></div>
+                    <div class="card-back"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-front"></div>
+                    <div class="card-back"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-front"></div>
+                    <div class="card-back"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-front"></div>
+                    <div class="card-back"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-front"></div>
+                    <div class="card-back"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-front"></div>
+                    <div class="card-back"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-front"></div>
+                    <div class="card-back"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-front"></div>
+                    <div class="card-back"></div>
+                </div>
+
+            </div>
+
+            <button type="button" id="restart" aria-label="Restart game">Restart Game</button>
+
+        </section>
+    </main>
+
+    <script>
+        const cards = document.querySelectorAll('.grid .card');
+        const restartButton = document.querySelector('#restart');
+        const gameLogo = document.querySelector('#gameLogo');
+
+        function toDataUrl(svgString) {
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString.trim());
+        }
+
+        const logoSvg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="260" height="120" viewBox="0 0 260 120">
+            <defs>
+                <linearGradient id="lgold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fff2b2"/>
+                    <stop offset="50%" stop-color="#e5b84b"/>
+                    <stop offset="100%" stop-color="#9a6b18"/>
+                </linearGradient>
+            </defs>
+            <g transform="translate(130, 24)">
+                <polygon points="0,-18 -16,12 16,12" fill="none" stroke="url(#lgold)" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="0" cy="3" r="8" fill="none" stroke="url(#lgold)" stroke-width="1.7"/>
+                <line x1="0" y1="-18" x2="0" y2="12" stroke="url(#lgold)" stroke-width="2"/>
+                <path d="M2,-8 L-3,1 L1,1 L-2,9 L4,0 L0,0 Z" fill="#fff4c2"/>
+            </g>
+            <line x1="22" y1="66" x2="34" y2="71" stroke="#e5b84b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="18" y1="78" x2="31" y2="78" stroke="#e5b84b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="22" y1="90" x2="34" y2="85" stroke="#e5b84b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="238" y1="66" x2="226" y2="71" stroke="#e5b84b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="242" y1="78" x2="229" y2="78" stroke="#e5b84b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="238" y1="90" x2="226" y2="85" stroke="#e5b84b" stroke-width="2" stroke-linecap="round"/>
+            <text x="130" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="bold" fill="#090b14" stroke="#090b14" stroke-width="5" stroke-linejoin="round">MemoryGamz</text>
+            <text x="130" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="bold" fill="url(#lgold)">MemoryGamz</text>
+            <text x="130" y="103" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" letter-spacing="3" fill="#d8be84">HOGWARTS EDITION</text>
+        </svg>`;
+
+        const cardBackSvg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="98" height="108" viewBox="0 0 98 108">
+            <defs>
+                <linearGradient id="bgrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#293157"/>
+                    <stop offset="100%" stop-color="#14182c"/>
+                </linearGradient>
+                <linearGradient id="b gold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fce38a"/>
+                    <stop offset="50%" stop-color="#d4af37"/>
+                    <stop offset="100%" stop-color="#8c6214"/>
+                </linearGradient>
+                <radialGradient id="wax" cx="0.35" cy="0.3" r="0.7">
+                    <stop offset="0%" stop-color="#d13d3d"/>
+                    <stop offset="65%" stop-color="#8a1b1b"/>
+                    <stop offset="100%" stop-color="#4d0b0b"/>
+                </radialGradient>
+            </defs>
+            <rect width="98" height="108" rx="12" fill="url(#bgrad)" stroke="#d4af37" stroke-width="2.2"/>
+            <rect x="6" y="6" width="86" height="96" rx="8" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.7"/>
+            <path d="M12 19 V12 H19 M79 12 H86 V19 M86 89 V96 H79 M19 96 H12 V89" stroke="#fce38a" stroke-width="1.3" fill="none"/>
+            <circle cx="49" cy="54" r="20" fill="url(#wax)" stroke="#3d0808" stroke-width="1.4"/>
+            <circle cx="49" cy="54" r="15.5" fill="none" stroke="#e57373" stroke-width="0.9" opacity="0.55"/>
+            <text x="49" y="61" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#fce38a">H</text>
+        </svg>`;
+
+        function cardShellStart(id) {
+            return `
+            <svg xmlns="http://www.w3.org/2000/svg" width="98" height="108" viewBox="0 0 98 108">
+                <defs>
+                    <linearGradient id="p_${id}" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fdf6e7"/>
+                        <stop offset="65%" stop-color="#efe0c2"/>
+                        <stop offset="100%" stop-color="#dcc294"/>
+                    </linearGradient>
+                    <linearGradient id="g_${id}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fce38a"/>
+                        <stop offset="50%" stop-color="#d4af37"/>
+                        <stop offset="100%" stop-color="#8c6214"/>
+                    </linearGradient>
+                </defs>
+                <rect width="98" height="108" rx="12" fill="url(#p_${id})" stroke="url(#g_${id})" stroke-width="2.2"/>
+                <rect x="5" y="5" width="88" height="98" rx="8" fill="none" stroke="#b8934a" stroke-width="1" stroke-dasharray="3 2"/>`;
+        }
+
+        const snitchSvg = cardShellStart('snitch') + `
+            <defs>
+                <radialGradient id="s_ball" cx="0.35" cy="0.3" r="0.7">
+                    <stop offset="0%" stop-color="#fff7cc"/>
+                    <stop offset="40%" stop-color="#e5b84b"/>
+                    <stop offset="85%" stop-color="#9a6b14"/>
+                    <stop offset="100%" stop-color="#593b06"/>
+                </radialGradient>
+                <linearGradient id="s_wing" x1="0" y1="0" x2="1" y2="0.5">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="65%" stop-color="#ebe3ce"/>
+                    <stop offset="100%" stop-color="#b5a582"/>
+                </linearGradient>
+            </defs>
+            <g transform="translate(49, 55)">
+                <path d="M-9 -2 C-22 -17, -41 -15, -43 -7 C-35 -4, -27 -2, -21 0 C-31 1, -38 4, -39 8 C-30 8, -22 6, -16 5 C-23 8, -29 12, -28 15 C-20 13, -13 9, -9 5 Z" fill="url(#s_wing)" stroke="#755c30" stroke-width="1.1" stroke-linejoin="round"/>
+                <path d="M9 -2 C22 -17, 41 -15, 43 -7 C35 -4, 27 -2, 21 0 C31 1, 38 4, 39 8 C30 8, 22 6, 16 5 C23 8, 29 12, 28 15 C20 13, 13 9, 9 5 Z" fill="url(#s_wing)" stroke="#755c30" stroke-width="1.1" stroke-linejoin="round"/>
+                <circle cx="0" cy="3" r="12.5" fill="url(#s_ball)" stroke="#593b06" stroke-width="1.2"/>
+                <path d="M-10 0 Q0 -5 10 0 M-10 6 Q0 11 10 6" stroke="#754e09" stroke-width="0.9" fill="none" opacity="0.7"/>
+                <ellipse cx="-4" cy="-2" rx="3.2" ry="1.8" transform="rotate(-25 -4 -2)" fill="#fffdf0" opacity="0.85"/>
+            </g>
+        </svg>`;
+
+        const hatSvg = cardShellStart('hat') + `
+            <defs>
+                <linearGradient id="h_leather" x1="0.2" y1="0" x2="0.8" y2="1">
+                    <stop offset="0%" stop-color="#7d5439"/>
+                    <stop offset="55%" stop-color="#4e311f"/>
+                    <stop offset="100%" stop-color="#29170c"/>
+                </linearGradient>
+            </defs>
+            <g transform="translate(49, 55)">
+                <ellipse cx="0" cy="23" rx="32" ry="5.5" fill="#3b2414" opacity="0.25"/>
+                <path d="M-36 17 C-36 9, 36 9, 36 17 C36 24, -36 24, -36 17 Z" fill="url(#h_leather)" stroke="#1e1008" stroke-width="1.3"/>
+                <path d="M-23 15 C-21 1, -15 -14, -4 -25 C4 -31, 15 -30, 21 -22 C13 -21, 9 -16, 12 -9 C17 -2, 21 6, 23 15 Z" fill="url(#h_leather)" stroke="#1e1008" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M-11 -3 Q-5 -7 -1 -2 M2 -2 Q7 -7 12 -3" stroke="#1e1008" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+                <path d="M-13 7 Q0 12 13 7 Q4 4 -13 7 Z" fill="#1e1008"/>
+                <path d="M-18 11 C-16 0, -10 -12, -2 -22" stroke="#9e7152" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.6"/>
+            </g>
+        </svg>`;
+
+        const wandSvg = cardShellStart('wand') + `
+            <defs>
+                <linearGradient id="w_wood" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#3b2314"/>
+                    <stop offset="50%" stop-color="#694228"/>
+                    <stop offset="100%" stop-color="#8c5c39"/>
+                </linearGradient>
+            </defs>
+            <g transform="translate(49, 55) rotate(-42)">
+                <rect x="-35" y="-3" width="70" height="6" rx="3" fill="url(#w_wood)" stroke="#241309" stroke-width="1.2"/>
+                <circle cx="-22" cy="0" r="3.8" fill="#3b2314" stroke="#241309" stroke-width="1"/>
+                <circle cx="-8" cy="0" r="3.4" fill="#3b2314" stroke="#241309" stroke-width="1"/>
+                <circle cx="6" cy="0" r="3" fill="#3b2314" stroke="#241309" stroke-width="1"/>
+                <circle cx="37" cy="0" r="7.5" fill="#fce38a" opacity="0.55"/>
+                <path d="M37 -10 L39 -2 L47 0 L39 2 L37 10 L35 2 L27 0 L35 -2 Z" fill="#fff7cc" stroke="#c49626" stroke-width="0.8"/>
+            </g>
+        </svg>`;
+
+        const glassesSvg = cardShellStart('glasses') + `
+            <path d="M51 17 L42 32 L49 32 L43 45 L56 29 L49 29 Z" fill="#e6ad3c" stroke="#754e09" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="31" cy="65" r="13.5" fill="#d9ecff" fill-opacity="0.45" stroke="#1c1c22" stroke-width="3.2"/>
+            <circle cx="67" cy="65" r="13.5" fill="#d9ecff" fill-opacity="0.45" stroke="#1c1c22" stroke-width="3.2"/>
+            <path d="M44.5 64 Q49 60 53.5 64" stroke="#1c1c22" stroke-width="3" fill="none"/>
+            <path d="M25 59 L31 65 M61 59 L67 65" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" opacity="0.85"/>
+        </svg>`;
+
+        const potionSvg = cardShellStart('potion') + `
+            <defs>
+                <radialGradient id="po_liq" cx="0.38" cy="0.3" r="0.7">
+                    <stop offset="0%" stop-color="#fff5b8"/>
+                    <stop offset="60%" stop-color="#e6a82e"/>
+                    <stop offset="100%" stop-color="#995f06"/>
+                </radialGradient>
+            </defs>
+            <path d="M43 21 H55 L53 30 H45 Z" fill="#a87346" stroke="#4d3018" stroke-width="1.2"/>
+            <rect x="44" y="30" width="10" height="9" fill="#e3f2fd" stroke="#546e7a" stroke-width="1.2"/>
+            <circle cx="49" cy="61" r="21.5" fill="#e3f2fd" fill-opacity="0.55" stroke="#546e7a" stroke-width="1.4"/>
+            <path d="M30 58 A19 19 0 1 0 68 58 Q49 63 30 58 Z" fill="url(#po_liq)"/>
+            <circle cx="43" cy="67" r="2.2" fill="#fffdf0" opacity="0.85"/>
+            <circle cx="54" cy="63" r="1.5" fill="#fffdf0" opacity="0.85"/>
+            <path d="M35 50 A15 15 0 0 1 44 43" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        </svg>`;
+
+        const hallowsSvg = cardShellStart('hallows') + `
+            <g transform="translate(49, 57)">
+                <polygon points="0,-29 -27,20 27,20" stroke="#5c3d06" stroke-width="4" fill="none" stroke-linejoin="round"/>
+                <polygon points="0,-29 -27,20 27,20" stroke="#c99b2e" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                <circle cx="0" cy="5" r="14" stroke="#5c3d06" stroke-width="4" fill="none"/>
+                <circle cx="0" cy="5" r="14" stroke="#c99b2e" stroke-width="2.2" fill="none"/>
+                <line x1="0" y1="-29" x2="0" y2="20" stroke="#5c3d06" stroke-width="4" stroke-linecap="round"/>
+                <line x1="0" y1="-29" x2="0" y2="20" stroke="#c99b2e" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+        </svg>`;
+
+        const snitchImg = toDataUrl(snitchSvg);
+        const hatImg = toDataUrl(hatSvg);
+        const wandImg = toDataUrl(wandSvg);
+        const glassesImg = toDataUrl(glassesSvg);
+        const potionImg = toDataUrl(potionSvg);
+        const hallowsImg = toDataUrl(hallowsSvg);
+
+        gameLogo.src = toDataUrl(logoSvg);
+        document.querySelectorAll('.card-back').forEach(back => {
+            back.style.backgroundImage = `url("${toDataUrl(cardBackSvg)}")`;
+        });
+
+        const images = [
+            snitchImg,
+            hatImg,
+            wandImg,
+            glassesImg,
+            potionImg,
+            hallowsImg,
+            snitchImg,
+            hatImg,
+            wandImg,
+            glassesImg,
+            potionImg,
+            hallowsImg
+        ];
+
+        let flippedCards = [];
+        let lockBoard = false;
+
+        function shuffleImages(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+
+            return array;
+        }
+
+        function startGame() {
+            flippedCards = [];
+            lockBoard = false;
+
+            const shuffledImages = shuffleImages([...images]);
+
+            cards.forEach((card, index) => {
+                card.classList.remove('is-flipped');
+                card.classList.remove('is-matched');
+                card.dataset.image = shuffledImages[index];
+
+                const front = card.querySelector('.card-front');
+                front.style.backgroundImage = `url("${shuffledImages[index]}")`;
+            });
+        }
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                if (lockBoard) {
+                    return;
+                }
+
+                if (card.classList.contains('is-flipped') || card.classList.contains('is-matched')) {
+                    return;
+                }
+
+                card.classList.add('is-flipped');
+                flippedCards.push(card);
+
+                if (flippedCards.length === 2) {
+                    lockBoard = true;
+                    const [firstCard, secondCard] = flippedCards;
+
+                    if (firstCard.dataset.image === secondCard.dataset.image) {
+                        firstCard.classList.add('is-matched');
+                        secondCard.classList.add('is-matched');
+                        flippedCards = [];
+                        lockBoard = false;
+                    } else {
+                        setTimeout(() => {
+                            firstCard.classList.remove('is-flipped');
+                            secondCard.classList.remove('is-flipped');
+                            flippedCards = [];
+                            lockBoard = false;
+                        }, 800);
+                    }
+                }
+            });
+        });
+
+        restartButton.addEventListener('click', () => {
+            startGame();
+        });
+
+        startGame();
+    </script>
+
+</body>
+
+</html>
